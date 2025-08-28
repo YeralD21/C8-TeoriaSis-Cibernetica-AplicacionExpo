@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cibernética en Ingeniería de Sistemas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Barra de navegación fija -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">
+                <i class="fas fa-robot"></i>
+                Cibernética
+            </h1>
+                         <ul class="nav-menu">
+                 <li><a href="#conceptos" class="nav-link">Conceptos Clave</a></li>
+                 <li><a href="#investigaciones" class="nav-link">Investigaciones</a></li>
+                 <li><a href="#simbiosis" class="nav-link">Simbiosis Humano-IA</a></li>
+                 <li><a href="#aplicaciones" class="nav-link">Aplicaciones</a></li>
+                 <li><a href="#ejemplos" class="nav-link">Ejemplos</a></li>
+             </ul>
+        </div>
+    </nav>
+
+    <!-- Encabezado principal -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="highlight">Cibernética</span> en Ingeniería de Sistemas
+            </h1>
+            <p class="hero-subtitle">
+                Explorando el control, la <span class="keyword">comunicación</span> 
+                y la <span class="keyword">retroalimentación</span> en sistemas complejos
+            </p>
+            <button class="cta-button" onclick="scrollToSection('conceptos')">
+                <i class="fas fa-arrow-down"></i>
+                Explorar Conceptos
+            </button>
+        </div>
+        <div class="hero-animation">
+            <div class="cybernetic-circle"></div>
+            <div class="cybernetic-circle"></div>
+            <div class="cybernetic-circle"></div>
+        </div>
+    </header>
+
+    <!-- Separador entre secciones -->
+    <div class="section-separator"></div>
+
+    <!-- Sección: Conceptos Clave -->
+    <section id="conceptos" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-lightbulb"></i>
+                Conceptos Clave
+            </h2>
+            <div class="cards-grid">
+                <!-- Tarjeta 1: Control -->
+                <div class="card" data-aos="fade-up">
+                    <div class="card-icon control-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="card-title">Control</h3>
+                    <p class="card-summary">
+                        La capacidad de dirigir y regular el comportamiento de un sistema 
+                        para alcanzar objetivos específicos.
+                    </p>
+                    <div class="card-content hidden">
+                        <p>
+                            En cibernética, el <span class="keyword">control</span> es fundamental 
+                            para mantener la estabilidad y eficiencia de los sistemas. Incluye:
+                        </p>
+                        <ul>
+                            <li>Control automático de procesos</li>
+                            <li>Sistemas de control adaptativo</li>
+                            <li>Control predictivo</li>
+                            <li>Regulación de variables críticas</li>
+                        </ul>
+                    </div>
+                    <button class="btn-more" onclick="toggleCard(this)">
+                        <i class="fas fa-plus"></i>
+                        Ver más
+                    </button>
+                </div>
+
+                <!-- Tarjeta 2: Retroalimentación -->
+                <div class="card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-icon feedback-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3 class="card-title">Retroalimentación</h3>
+                    <p class="card-summary">
+                        El proceso mediante el cual las salidas de un sistema se redirigen 
+                        como entradas para influir en el comportamiento futuro.
+                    </p>
+                    <div class="card-content hidden">
+                        <p>
+                            La <span class="keyword">retroalimentación</span> permite la 
+                            autorregulación y mejora continua:
+                        </p>
+                        <ul>
+                            <li>Retroalimentación positiva (amplificación)</li>
+                            <li>Retroalimentación negativa (estabilización)</li>
+                            <li>Bucles de control cerrado</li>
+                            <li>Sistemas adaptativos</li>
+                        </ul>
+                    </div>
+                    <button class="btn-more" onclick="toggleCard(this)">
+                        <i class="fas fa-plus"></i>
+                        Ver más
+                    </button>
+                </div>
+
+                <!-- Tarjeta 3: Comunicación -->
+                <div class="card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-icon communication-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="card-title">Comunicación</h3>
+                    <p class="card-summary">
+                        El intercambio eficiente de información entre componentes 
+                        de un sistema para coordinar acciones.
+                    </p>
+                    <div class="card-content hidden">
+                        <p>
+                            La <span class="keyword">comunicación</span> es esencial para 
+                            la coordinación sistémica:
+                        </p>
+                        <ul>
+                            <li>Protocolos de comunicación</li>
+                            <li>Transmisión de señales</li>
+                            <li>Codificación y decodificación</li>
+                            <li>Redes de información</li>
+                        </ul>
+                    </div>
+                    <button class="btn-more" onclick="toggleCard(this)">
+                        <i class="fas fa-plus"></i>
+                        Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Separador entre secciones -->
+    <div class="section-separator"></div>
+
+    <!-- Sección: Investigaciones en Cibernética -->
+    <section id="investigaciones" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-microscope"></i>
+                Investigaciones en Cibernética
+            </h2>
+            <div class="cards-grid">
+                <!-- Investigación 1: Frecuencia Cardíaca y Estados Mentales -->
+                <div class="card" data-aos="fade-up">
+                    <div class="card-icon research-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="card-title">Frecuencia Cardíaca y Estados Mentales</h3>
+                    <p class="card-summary">
+                        ¿Pueden las secuencias de frecuencia cardíaca de dispositivos portátiles predecir los estados mentales a lo largo del día en estudiantes de educación superior?: un estudio de caso de procesamiento de señales y aprendizaje automático en una universidad del Reino Unido.
+                    </p>
+                    <div class="card-content hidden">
+                        <p>
+                            <strong>Resumen del Estudio:</strong>
+                        </p>
+                        <p>
+                            Esta investigación explora si las secuencias de frecuencia cardíaca recopiladas continuamente a través del Apple Watch pueden indicar eficazmente estados mentales, especialmente el estrés en estudiantes universitarios. El estudio aborda la deficiencia de análisis de FC en entornos controlados, analizando las fluctuaciones de frecuencia cardíaca a lo largo del día en un contexto real y completo.
+                        </p>
+                        <p>
+                            <strong>Metodología:</strong>
+                        </p>
+                        <ul>
+                            <li>Recopilación de datos en una universidad pública del Reino Unido</li>
+                            <li>Procesamiento de señales mediante transformada de Fourier y análisis wavelet</li>
+                            <li>Modelado con algoritmos avanzados de aprendizaje automático</li>
+                            <li>Análisis de secuencias de FC en entornos abiertos y sin restricciones</li>
+                        </ul>
+                        <p>
+                            <strong>Resultados:</strong>
+                        </p>
+                        <p>
+                            Se obtuvieron resultados estadísticamente significativos que permiten comprender cómo las secuencias de frecuencia cardíaca pueden utilizarse para caracterizar estados mentales mediante procesamiento de señales y aprendizaje automático.
+                        </p>
+                        <p>
+                            <strong>Relevancia para Cibernética Aplicada en IA Simbiótica:</strong>
+                        </p>
+                        <p>
+                            Este estudio es fundamental para el desarrollo de sistemas cibernéticos que integren datos fisiológicos en tiempo real para optimizar la toma de decisiones estudiantiles. La capacidad de predecir estados mentales a través de señales biométricas establece la base para sistemas de retroalimentación adaptativa que pueden ajustar automáticamente las recomendaciones educativas y de bienestar.
+                        </p>
+                                                 <div class="article-actions">
+                             <a href="articulo-frecuencia-cardiaca.html" class="btn-article">
+                                 <i class="fas fa-external-link-alt"></i>
+                                 Ver Artículo Completo
+                             </a>
+                             <a href="https://www.scopus.com/pages/publications/85210983536" class="btn-article" target="_blank">
+                                 <i class="fas fa-external-link-alt"></i>
+                                 Ver en Scopus
+                             </a>
+                         </div>
+                    </div>
+                    <button class="btn-more" onclick="toggleCard(this)">
+                        <i class="fas fa-plus"></i>
+                        Ver más
+                    </button>
+                </div>
+
+                <!-- Investigación 2: Sensores Portátiles y Afectos -->
+                <div class="card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-icon sensor-icon">
+                        <i class="fas fa-watch"></i>
+                    </div>
+                    <h3 class="card-title">Sensores Portátiles y Afectos</h3>
+                    <p class="card-summary">
+                        Integración de datos de sensores portátiles y diarios autoinformados para una previsión personalizada de afectos.
+                    </p>
+                    <div class="card-content hidden">
+                        <p>
+                            <strong>Resumen del Estudio:</strong>
+                        </p>
+                        <p>
+                            Los estados emocionales, como indicadores del afecto, son fundamentales para la salud general, por lo que su predicción precisa antes de su aparición es crucial. Los estudios actuales se centran principalmente en la detección inmediata de afectos a corto plazo mediante datos de dispositivos portátiles y móviles, ignorando a menudo otras formas de información autoinformada como diarios y notas.
+                        </p>
+                        <p>
+                            <strong>Metodología Innovadora:</strong>
+                        </p>
+                        <ul>
+                            <li>Modelo multimodal de aprendizaje profundo para predicción de estados afectivos</li>
+                            <li>Combina codificador transformador con modelo de lenguaje preentrenado</li>
+                            <li>Análisis integrado de métricas objetivas y diarios autoinformados</li>
+                            <li>Estudio longitudinal con estudiantes universitarios durante un año</li>
+                            <li>Recopilación de parámetros fisiológicos, ambientales, del sueño, metabólicos y de actividad física</li>
+                        </ul>
+                        <p>
+                            <strong>Resultados Destacados:</strong>
+                        </p>
+                        <p>
+                            El modelo propuesto alcanza una precisión predictiva del <strong>82,50%</strong> para el afecto positivo y del <strong>82,76%</strong> para el negativo, con una semana de antelación. La eficacia del modelo se ve reforzada por su explicabilidad, permitiendo comprender las bases de las predicciones realizadas.
+                        </p>
+                        <p>
+                            <strong>Relevancia para Cibernética Aplicada en IA Simbiótica:</strong>
+                        </p>
+                        <p>
+                            Este estudio representa un avance significativo en la creación de sistemas cibernéticos de retroalimentación emocional. La integración multimodal de datos objetivos y subjetivos establece un nuevo paradigma para sistemas de IA simbiótica que pueden anticipar cambios emocionales y proporcionar intervenciones proactivas. El modelo de predicción a largo plazo (una semana) supera las limitaciones de los sistemas reactivos actuales, permitiendo la implementación de estrategias preventivas en el bienestar estudiantil.
+                        </p>
+                        <p>
+                            Desde la perspectiva cibernética, este sistema funciona como un circuito de control predictivo donde la IA actúa como un "órgano sensorial extendido" que procesa múltiples fuentes de información para anticipar estados emocionales futuros, estableciendo las bases para sistemas de retroalimentación adaptativa que pueden ajustar automáticamente las recomendaciones educativas y de bienestar antes de que se manifiesten los problemas emocionales.
+                        </p>
+                        <div class="article-actions">
+                            <a href="articulo-sensores-portatiles.html" class="btn-article">
+                                <i class="fas fa-external-link-alt"></i>
+                                Ver Artículo Completo
+                            </a>
+                        </div>
+                    </div>
+                    <button class="btn-more" onclick="toggleCard(this)">
+                        <i class="fas fa-plus"></i>
+                        Ver más
+                    </button>
+                </div>
+
+                <!-- Investigación 3: Servicios Digitales de Salud Mental -->
+                <div class="card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-icon mental-health-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="card-title">Servicios Digitales de Salud Mental</h3>
+                    <p class="card-summary">
+                        Investigación de las necesidades de información y preferencias respecto a los servicios digitales de salud mental entre estudiantes de medicina y psicología en Alemania: un estudio cualitativo.
+                    </p>
+                    <div class="card-content hidden">
+                        <p>
+                            <strong>Resumen del Estudio:</strong>
+                        </p>
+                        <p>
+                            Desde 2020, médicos y psicoterapeutas en Alemania pueden prescribir servicios digitales de salud mental (dMHS). Sin embargo, incluso futuros profesionales de la salud, como estudiantes de medicina y psicología, se muestran reacios a utilizarlos, a pesar de que ellos mismos constituyen un grupo de riesgo para problemas de salud mental.
+                        </p>
+                        <p>
+                            <strong>Metodología:</strong>
+                        </p>
+                        <ul>
+                            <li>Entrevistas semiestructuradas con 21 estudiantes entre agosto y septiembre de 2021</li>
+                            <li>Participantes: estudiantes de psicología y medicina en universidades alemanas</li>
+                            <li>Análisis de contenido según Mayring con codificación deductiva e inductiva</li>
+                            <li>Enfoque cualitativo para comprender necesidades de información</li>
+                        </ul>
+                        <p>
+                            <strong>Resultados Clave:</strong>
+                        </p>
+                        <ul>
+                            <li>La mayoría de estudiantes reportaron poca experiencia con dMHS</li>
+                            <li>La salud digital apenas se aborda en sus estudios, a pesar de ser percibida como crucial</li>
+                            <li>Preferencia por recibir información de su universidad a través de redes sociales o seminarios</li>
+                            <li>Información prioritaria: seguridad de datos, base científica, alcance de aplicación, costes y opiniones de usuarios</li>
+                        </ul>
+                        <p>
+                            <strong>Relevancia para Cibernética Aplicada en IA Simbiótica:</strong>
+                        </p>
+                        <p>
+                            Este estudio revela un aspecto fundamental de la implementación de sistemas cibernéticos en salud mental: la <strong>aceptación y adopción tecnológica</strong>. Desde la perspectiva cibernética, el sistema de salud mental digital funciona como un circuito de retroalimentación donde la información y la confianza actúan como variables de control críticas.
+                        </p>
+                        <p>
+                            El escepticismo y la falta de conocimiento identificados representan <strong>barreras de entrada</strong> en el sistema cibernético de salud mental. Para que una IA simbiótica funcione efectivamente en el contexto universitario, debe superar estas barreras mediante estrategias de información adaptativas que generen confianza y faciliten la adopción.
+                        </p>
+                        <p>
+                            Desde la perspectiva cibernética, este estudio demuestra que la <strong>comunicación y la retroalimentación</strong> son componentes esenciales del sistema. Los estudiantes universitarios necesitan información específica (seguridad, base científica, costes) para cerrar el circuito de retroalimentación positiva que permita la adopción de sistemas de IA simbiótica en salud mental.
+                        </p>
+                        <div class="article-actions">
+                            <a href="articulo-servicios-salud-mental.html" class="btn-article">
+                                <i class="fas fa-external-link-alt"></i>
+                                Ver Artículo Completo
+                            </a>
+                        </div>
+                    </div>
+                    <button class="btn-more" onclick="toggleCard(this)">
+                        <i class="fas fa-plus"></i>
+                        Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+         </section>
+ 
+     <!-- Sección: Simbiosis Humano-IA -->
+     <section id="simbiosis" class="section section-dark">
+         <div class="container">
+             <h2 class="section-title section-title-dark">
+                 <i class="fas fa-brain"></i>
+                 Simbiosis Humano-IA
+             </h2>
+             <div class="cards-grid">
+                                 <!-- Card 1: Simbiosis Humano-IA -->
+                <div class="card card-dark" data-aos="fade-up">
+                    <div class="card-icon symbiosis-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="card-title card-title-dark">Simbiosis Humano-IA: Investigación de Integraciones de Enlaces Neurales en Tiempo Real para Capacidades Cognitivas Mejoradas</h3>
+                    <p class="card-summary card-summary-dark">
+                        Exploración de sistemas de integración neural en tiempo real para potenciar las capacidades cognitivas humanas mediante simbiosis con inteligencia artificial.
+                    </p>
+                    <div class="article-actions">
+                        <a href="articulo-simbiosis-humano-ia.html" class="btn-article">
+                            <i class="fas fa-external-link-alt"></i>
+                            Ir al Artículo
+                        </a>
+                    </div>
+                </div>
+ 
+                                   <!-- Card 2: Modelo de IA en Actividades Cognitivas -->
+                  <div class="card card-dark" data-aos="fade-up" data-aos-delay="100">
+                      <div class="card-icon cognitive-icon">
+                          <i class="fas fa-graduation-cap"></i>
+                      </div>
+                      <h3 class="card-title card-title-dark">Modelo de Inteligencia Artificial en las Actividades Cognitivas y de Aprendizaje de Asignaturas Universitarias</h3>
+                      <p class="card-summary card-summary-dark">
+                          Implementación de modelos de IA para optimizar las actividades cognitivas y procesos de aprendizaje en el contexto universitario.
+                      </p>
+                      <div class="article-actions">
+                          <a href="articulo-modelo-ia-cognitivo.html" class="btn-article">
+                              <i class="fas fa-external-link-alt"></i>
+                              Ir al Artículo
+                          </a>
+                      </div>
+                  </div>
+             </div>
+         </div>
+     </section>
+ 
+     <!-- Sección: Aplicaciones en Ingeniería de Sistemas -->
+    <section id="aplicaciones" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-rocket"></i>
+                Aplicaciones en Ingeniería de Sistemas
+            </h2>
+            <div class="cards-grid">
+                <!-- Tarjeta 1: Sistemas de Información -->
+                <div class="card" data-aos="fade-right">
+                    <div class="card-icon info-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="card-title">Sistemas de Información</h3>
+                    <p class="card-summary">
+                        Aplicación de principios cibernéticos en el diseño y gestión 
+                        de sistemas de información empresariales.
+                    </p>
+                    <div class="card-content hidden">
+                        <p>
+                            Los principios cibernéticos mejoran los sistemas de información:
+                        </p>
+                        <ul>
+                            <li>Arquitecturas de sistemas adaptativos</li>
+                            <li>Gestión automatizada de datos</li>
+                            <li>Monitoreo y control de rendimiento</li>
+                            <li>Sistemas de toma de decisiones</li>
+                        </ul>
+                    </div>
+                    <button class="btn-more" onclick="toggleCard(this)">
+                        <i class="fas fa-plus"></i>
+                        Ver más
+                    </button>
+                </div>
+
+                <!-- Tarjeta 2: IoT y Sistemas Embebidos -->
+                <div class="card" data-aos="fade-right" data-aos-delay="100">
+                    <div class="card-icon iot-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 class="card-title">IoT y Sistemas Embebidos</h3>
+                    <p class="card-summary">
+                        Implementación de control cibernético en dispositivos 
+                        conectados y sistemas embebidos.
+                    </p>
+                    <div class="card-content hidden">
+                        <p>
+                            La cibernética potencia el Internet de las Cosas:
+                        </p>
+                        <ul>
+                            <li>Sensores inteligentes con retroalimentación</li>
+                            <li>Control remoto de dispositivos</li>
+                            <li>Redes de comunicación autónomas</li>
+                            <li>Sistemas de automatización del hogar</li>
+                        </ul>
+                    </div>
+                    <button class="btn-more" onclick="toggleCard(this)">
+                        <i class="fas fa-plus"></i>
+                        Ver más
+                    </button>
+                </div>
+
+                <!-- Tarjeta 3: Inteligencia Artificial -->
+                <div class="card" data-aos="fade-right" data-aos-delay="200">
+                    <div class="card-icon ai-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="card-title">Inteligencia Artificial</h3>
+                    <p class="card-summary">
+                        Uso de conceptos cibernéticos en el desarrollo de sistemas 
+                        de inteligencia artificial y machine learning.
+                    </p>
+                    <div class="card-content hidden">
+                        <p>
+                            La cibernética y la IA trabajan en sinergia:
+                        </p>
+                        <ul>
+                            <li>Redes neuronales con retroalimentación</li>
+                            <li>Algoritmos de aprendizaje adaptativo</li>
+                            <li>Sistemas de control inteligente</li>
+                            <li>Toma de decisiones automatizada</li>
+                        </ul>
+                    </div>
+                    <button class="btn-more" onclick="toggleCard(this)">
+                        <i class="fas fa-plus"></i>
+                        Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: Ejemplos de Cibernética -->
+    <section id="ejemplos" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-flask"></i>
+                Ejemplos de Cibernética
+            </h2>
+            <div class="cards-grid">
+                <!-- Tarjeta 1: Sistema de Control de Temperatura -->
+                <div class="card" data-aos="fade-left">
+                    <div class="card-icon temp-icon">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <h3 class="card-title">Control de Temperatura</h3>
+                    <p class="card-summary">
+                        Un termostato inteligente que mantiene la temperatura 
+                        ideal mediante retroalimentación continua.
+                    </p>
+                    <div class="card-content hidden">
+                        <p>
+                            Ejemplo clásico de sistema cibernético:
+                        </p>
+                        <ul>
+                            <li><strong>Sensor:</strong> Mide temperatura actual</li>
+                            <li><strong>Controlador:</strong> Compara con temperatura deseada</li>
+                            <li><strong>Actuador:</strong> Activa calefacción/refrigeración</li>
+                            <li><strong>Retroalimentación:</strong> Ajuste continuo</li>
+                        </ul>
+                        <div class="example-diagram">
+                            <p><em>Sensor → Controlador → Actuador → Ambiente → Sensor</em></p>
+                        </div>
+                    </div>
+                    <button class="btn-more" onclick="toggleCard(this)">
+                        <i class="fas fa-plus"></i>
+                        Ver más
+                    </button>
+                </div>
+
+                <!-- Tarjeta 2: Sistema de Gestión de Tráfico -->
+                <div class="card" data-aos="fade-left" data-aos-delay="100">
+                    <div class="card-icon traffic-icon">
+                        <i class="fas fa-traffic-light"></i>
+                    </div>
+                    <h3 class="card-title">Gestión de Tráfico</h3>
+                    <p class="card-summary">
+                        Sistemas semafóricos inteligentes que se adaptan al flujo 
+                        vehicular en tiempo real.
+                    </p>
+                    <div class="card-content hidden">
+                        <p>
+                            Sistema cibernético urbano avanzado:
+                        </p>
+                        <ul>
+                            <li><strong>Sensores:</strong> Detectan densidad vehicular</li>
+                            <li><strong>Procesamiento:</strong> Analiza patrones de tráfico</li>
+                            <li><strong>Control:</strong> Ajusta tiempos semafóricos</li>
+                            <li><strong>Comunicación:</strong> Coordina múltiples intersecciones</li>
+                        </ul>
+                        <div class="example-diagram">
+                            <p><em>Sensores → Análisis → Control → Semáforos → Tráfico</em></p>
+                        </div>
+                    </div>
+                    <button class="btn-more" onclick="toggleCard(this)">
+                        <i class="fas fa-plus"></i>
+                        Ver más
+                    </button>
+                </div>
+
+                <!-- Tarjeta 3: Sistema de Recomendaciones -->
+                <div class="card" data-aos="fade-left" data-aos-delay="200">
+                    <div class="card-icon recommend-icon">
+                        <i class="fas fa-thumbs-up"></i>
+                    </div>
+                    <h3 class="card-title">Sistema de Recomendaciones</h3>
+                    <p class="card-summary">
+                        Algoritmos que aprenden de las preferencias del usuario 
+                        para mejorar las recomendaciones.
+                    </p>
+                    <div class="card-content hidden">
+                        <p>
+                            Cibernética aplicada al comportamiento del usuario:
+                        </p>
+                        <ul>
+                            <li><strong>Entrada:</strong> Comportamiento del usuario</li>
+                            <li><strong>Procesamiento:</strong> Algoritmos de ML</li>
+                            <li><strong>Salida:</strong> Recomendaciones personalizadas</li>
+                            <li><strong>Retroalimentación:</strong> Interacciones del usuario</li>
+                        </ul>
+                        <div class="example-diagram">
+                            <p><em>Usuario → Algoritmo → Recomendación → Feedback → Mejora</em></p>
+                        </div>
+                    </div>
+                    <button class="btn-more" onclick="toggleCard(this)">
+                        <i class="fas fa-plus"></i>
+                        Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Cibernética en Ingeniería de Sistemas. Diseñado para comprender sistemas complejos.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

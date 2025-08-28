@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frecuencia Cardíaca y Estados Mentales - Cibernética Aplicada</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Estilos específicos para la página del artículo */
+        .article-hero {
+            min-height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), url('cybernetic.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .article-hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            z-index: 2;
+        }
+
+        .article-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .article-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .article-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            line-height: 1.8;
+        }
+
+        .article-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-heading {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-heading i {
+            color: var(--secondary-color);
+        }
+
+        .article-text {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(52, 152, 219, 0.05) 100%);
+            border-left: 4px solid var(--secondary-color);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-light);
+            text-align: center;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary-color);
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+            background: white;
+        }
+
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1) 0%, rgba(46, 204, 113, 0.05) 100%);
+            border: 2px solid var(--success-color);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .conclusion-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--success-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .article-title {
+                font-size: 2rem;
+            }
+            
+            .article-content {
+                padding: 2rem 1rem;
+            }
+            
+            .back-button {
+                top: 1rem;
+                left: 1rem;
+                padding: 0.8rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botón de regreso -->
+    <button class="back-button" onclick="window.location.href='index.html'">
+        <i class="fas fa-arrow-left"></i>
+        Volver al Inicio
+    </button>
+
+    <!-- Hero del artículo -->
+    <section class="article-hero">
+        <div class="article-hero-content">
+            <h1 class="article-title">Frecuencia Cardíaca y Estados Mentales</h1>
+            <p class="article-subtitle">
+                Análisis de Cibernética Aplicada en la Creación de una IA Simbiótica para Optimizar la Toma de Decisiones en Estudiantes Universitarios
+            </p>
+            <div class="article-meta">
+                <div class="meta-item">
+                    <i class="fas fa-microscope"></i>
+                    <span>Investigación Científica</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>Bioseñales</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-brain"></i>
+                    <span>Machine Learning</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Educación Superior</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido del artículo -->
+    <main class="article-content">
+        <!-- Resumen Ejecutivo -->
+        <section class="article-section">
+            <h2 class="section-heading">
+                <i class="fas fa-chart-line"></i>
+                Resumen Ejecutivo
+            </h2>
+            <p class="article-text">
+                Este estudio analiza cómo las secuencias de ritmo cardíaco obtenidas de relojes inteligentes (Apple Watch) pueden predecir los estados mentales —especialmente el estrés— de estudiantes universitarios. Se utilizaron técnicas avanzadas de procesamiento de señales (Transformada de Fourier y Wavelet) y algoritmos de aprendizaje automático para identificar patrones fisiológicos asociados al bienestar mental.
+            </p>
+        </section>
+
+        <!-- Perspectiva Cibernética -->
+        <section class="article-section">
+            <h2 class="section-heading">
+                <i class="fas fa-cogs"></i>
+                Perspectiva de Cibernética Aplicada
+            </h2>
+            <p class="article-text">
+                Desde la perspectiva de la cibernética aplicada, el sistema funciona como un circuito de retroalimentación simbiótico que integra múltiples componentes tecnológicos y biológicos:
+            </p>
+            
+            <div class="highlight-box">
+                <h3 style="color: var(--secondary-color); margin-bottom: 1rem;">Sistema de Retroalimentación Simbiótico:</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-sensor" style="position: absolute; left: 0; color: var(--secondary-color);"></i>
+                        <strong>Sensores (wearables):</strong> Actúan como receptores del entorno interno del estudiante (su estado fisiológico).
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-microchip" style="position: absolute; left: 0; color: var(--secondary-color);"></i>
+                        <strong>Procesamiento algorítmico:</strong> Transforma esos datos en información útil para inferir estados emocionales.
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-brain" style="position: absolute; left: 0; color: var(--secondary-color);"></i>
+                        <strong>Modelos de decisión (machine learning):</strong> Convierten esa información en predicciones sobre estrés, que podrían integrarse en plataformas educativas.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Métricas Clave -->
+        <section class="article-section">
+            <h2 class="section-heading">
+                <i class="fas fa-chart-bar"></i>
+                Métricas Clave del Estudio
+            </h2>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">73%</div>
+                    <div class="metric-label">Precisión en Predicción de Estrés</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">FFT</div>
+                    <div class="metric-label">Transformada de Fourier Óptima</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">GB + SVM</div>
+                    <div class="metric-label">Algoritmos Más Efectivos</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">Apple Watch</div>
+                    <div class="metric-label">Dispositivo de Monitoreo</div>
+                </div>
+            </div>
+
+            <p class="article-text">
+                <strong>Precisión de modelos:</strong> Alcanzaron hasta un 73% en la predicción de estrés con técnicas como Gradient Boosting y SVM con kernel polinomial.
+            </p>
+            <p class="article-text">
+                <strong>Procesamiento óptimo:</strong> Los datos originales y los transformados por FFT ofrecieron mejores resultados que los obtenidos con wavelets más complejos, evitando sobreajuste.
+            </p>
+        </section>
+
+        <!-- Valor Añadido -->
+        <section class="article-section">
+            <h2 class="section-heading">
+                <i class="fas fa-plus-circle"></i>
+                Valor Añadido y Aprendizaje Dinámico
+            </h2>
+            <p class="article-text">
+                El sistema no solo monitorea, sino que aprende dinámicamente, lo que sienta las bases de una IA simbiótica de apoyo cognitivo. En un contexto simbiótico, el estudiante y la IA se benefician mutuamente:
+            </p>
+            
+            <div class="highlight-box">
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-user-graduate" style="position: absolute; left: 0; color: var(--secondary-color);"></i>
+                        <strong>El estudiante:</strong> Recibe retroalimentación personalizada para gestionar su bienestar.
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-robot" style="position: absolute; left: 0; color: var(--secondary-color);"></i>
+                        <strong>La IA:</strong> Mejora conforme procesa más información contextual.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Conclusión -->
+        <section class="article-section">
+            <div class="conclusion-box">
+                <h3 class="conclusion-title">
+                    <i class="fas fa-lightbulb"></i>
+                    Conclusión
+                </h3>
+                <p class="article-text">
+                    Este caso demuestra que integrar cibernética, bioseñales y machine learning puede generar una IA simbiótica capaz de optimizar la toma de decisiones en estudiantes universitarios, apoyándolos en la gestión del estrés y facilitando un aprendizaje más equilibrado y eficiente.
+                </p>
+                <p class="article-text">
+                    Lo más destacado es que el trabajo demuestra que incluso con datos limitados de estudiantes, la IA puede alcanzar resultados por encima del azar, lo que abre la posibilidad de sistemas que acompañen a los universitarios en su toma de decisiones académicas y personales, anticipando momentos de sobrecarga mental.
+                </p>
+            </div>
+        </section>
+
+        <!-- Aplicaciones Futuras -->
+        <section class="article-section">
+            <h2 class="section-heading">
+                <i class="fas fa-rocket"></i>
+                Aplicaciones Futuras
+            </h2>
+            <p class="article-text">
+                Esta investigación sienta las bases para el desarrollo de sistemas de IA simbiótica que puedan:
+            </p>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                    <i class="fas fa-check-circle" style="position: absolute; left: 0; color: var(--success-color);"></i>
+                    Anticipar momentos de sobrecarga mental en estudiantes
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                    <i class="fas fa-check-circle" style="position: absolute; left: 0; color: var(--success-color);"></i>
+                    Proporcionar retroalimentación personalizada para la gestión del estrés
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                    <i class="fas fa-check-circle" style="position: absolute; left: 0; color: var(--success-color);"></i>
+                    Integrarse en plataformas educativas para optimizar el aprendizaje
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                    <i class="fas fa-check-circle" style="position: absolute; left: 0; color: var(--success-color);"></i>
+                    Facilitar un aprendizaje más equilibrado y eficiente
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Cibernética Aplicada - IA Simbiótica para Estudiantes Universitarios</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll suave para el botón de regreso
+        document.querySelector('.back-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = 'index.html';
+        });
+
+        // Efecto de aparición al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar todas las secciones del artículo
+        document.querySelectorAll('.article-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.6s ease';
+            observer.observe(section);
+        });
+
+        console.log('📄 Página del artículo cargada correctamente');
+    </script>
+</body>
+</html>

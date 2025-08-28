@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensores Portátiles y Afectos - Cibernética Aplicada</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Estilos específicos para la página del artículo */
+        .article-hero {
+            min-height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), url('cybernetic.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .article-hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            z-index: 2;
+        }
+
+        .article-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .article-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .article-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            line-height: 1.8;
+        }
+
+        .article-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-heading {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-heading i {
+            color: var(--secondary-color);
+        }
+
+        .article-text {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(52, 152, 219, 0.05) 100%);
+            border-left: 4px solid var(--secondary-color);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .cybernetic-system {
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.1) 0%, rgba(155, 89, 182, 0.05) 100%);
+            border: 2px solid var(--secondary-color);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .system-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .system-step {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .system-step::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 8px;
+            height: 8px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+        }
+
+        .data-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .highlight-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-light);
+            border-top: 4px solid var(--success-color);
+        }
+
+        .highlight-icon {
+            font-size: 2.5rem;
+            color: var(--success-color);
+            margin-bottom: 1rem;
+        }
+
+        .highlight-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .improvements-list {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1) 0%, rgba(46, 204, 113, 0.05) 100%);
+            border: 2px solid var(--success-color);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .improvements-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--success-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .external-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            margin-top: 2rem;
+        }
+
+        .external-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-button {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary-color);
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+            background: white;
+        }
+
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1) 0%, rgba(46, 204, 113, 0.05) 100%);
+            border: 2px solid var(--success-color);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .conclusion-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--success-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .article-title {
+                font-size: 2rem;
+            }
+            
+            .article-content {
+                padding: 2rem 1rem;
+            }
+            
+            .back-button {
+                top: 1rem;
+                left: 1rem;
+                padding: 0.8rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .data-highlights {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botón de regreso -->
+    <button class="back-button" onclick="window.location.href='index.html'">
+        <i class="fas fa-arrow-left"></i>
+        Volver al Inicio
+    </button>
+
+    <!-- Hero del artículo -->
+    <section class="article-hero">
+        <div class="article-hero-content">
+            <h1 class="article-title">Sensores Portátiles y Afectos</h1>
+            <p class="article-subtitle">
+                Integración Multimodal de Datos para Predicción de Estados Emocionales en Estudiantes Universitarios
+            </p>
+            <div class="article-meta">
+                <div class="meta-item">
+                    <i class="fas fa-watch"></i>
+                    <span>Sensores Portátiles</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-brain"></i>
+                    <span>Machine Learning</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Predicción 82%</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Estudiantes Universitarios</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido del artículo -->
+    <main class="article-content">
+        <!-- Resumen Ejecutivo -->
+        <section class="article-section">
+            <h2 class="section-heading">
+                <i class="fas fa-chart-line"></i>
+                Resumen Ejecutivo
+            </h2>
+            <p class="article-text">
+                Este artículo se centra en cómo los datos fisiológicos y de comportamiento obtenidos mediante sensores portátiles y cuestionarios pueden ser integrados en sistemas de machine learning para predecir con precisión el nivel de estrés académico de los estudiantes universitarios. La investigación emplea una base de datos amplia que combina variables como frecuencia cardíaca, calidad del sueño, actividad física y autorreportes, logrando una visión holística del bienestar estudiantil.
+            </p>
+        </section>
+
+        <!-- Sistema Cibernético -->
+        <section class="article-section">
+            <h2 class="section-heading">
+                <i class="fas fa-cogs"></i>
+                Sistema de Control Adaptativo Cibernético
+            </h2>
+            <p class="article-text">
+                Desde la óptica de la cibernética aplicada, este modelo funciona como un sistema de control adaptativo que establece un circuito de retroalimentación simbiótico entre el estudiante y la IA:
+            </p>
+            
+            <div class="cybernetic-system">
+                <h3 class="system-title">
+                    <i class="fas fa-arrow-right"></i>
+                    Circuito de Retroalimentación Simbiótico
+                </h3>
+                
+                <div class="system-step">
+                    <strong>Entrada (Sensores + Cuestionarios):</strong> Recogen datos fisiológicos y psicológicos del estudiante, incluyendo frecuencia cardíaca, calidad del sueño, actividad física y autorreportes emocionales.
+                </div>
+                
+                <div class="system-step">
+                    <strong>Procesamiento (IA + ML):</strong> Los algoritmos aprenden patrones que permiten identificar niveles de estrés y anticipar situaciones críticas mediante análisis multimodal de datos.
+                </div>
+                
+                <div class="system-step">
+                    <strong>Salida (Retroalimentación):</strong> El sistema puede recomendar pausas, cambios de rutina o estrategias de afrontamiento, cerrando el ciclo simbiótico de estudiante–IA.
+                </div>
+            </div>
+        </section>
+
+        <!-- Datos de Gran Impacto -->
+        <section class="article-section">
+            <h2 class="section-heading">
+                <i class="fas fa-chart-bar"></i>
+                Datos de Gran Impacto
+            </h2>
+            
+            <div class="data-highlights">
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <h3 class="highlight-title">Precisión Superior al 80%</h3>
+                    <p>Los modelos predictivos alcanzaron precisiones superiores al 80% en la identificación de estrés, superando investigaciones previas basadas solo en datos fisiológicos.</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="highlight-title">Enfoque Multimodal</h3>
+                    <p>Se comprobó que la combinación de múltiples fuentes de datos (multimodalidad) potencia la exactitud, mostrando que un enfoque híbrido (fisiológico + subjetivo) es más robusto.</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="highlight-title">Integración Educativa</h3>
+                    <p>Los autores destacan que este tipo de sistemas podría integrarse en plataformas educativas inteligentes, donde la IA no solo detecta, sino que optimiza dinámicamente la toma de decisiones del estudiante.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Posibles Mejoras -->
+        <section class="article-section">
+            <h2 class="section-heading">
+                <i class="fas fa-lightbulb"></i>
+                Posibles Mejoras y Futuro
+            </h2>
+            
+            <div class="improvements-list">
+                <h3 class="improvements-title">
+                    <i class="fas fa-arrow-up"></i>
+                    Desarrollo Futuro del Sistema
+                </h3>
+                
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-sync-alt" style="position: absolute; left: 0; color: var(--success-color);"></i>
+                        <strong>Aprendizaje en línea:</strong> Implementar un aprendizaje que se actualice en tiempo real con nuevos datos del estudiante.
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-globe" style="position: absolute; left: 0; color: var(--success-color);"></i>
+                        <strong>Ampliación cultural:</strong> Extender la base de datos a distintas culturas y contextos universitarios para evitar sesgos.
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-user-astronaut" style="position: absolute; left: 0; color: var(--success-color);"></i>
+                        <strong>Interfaces simbióticas:</strong> Desarrollar interfaces más intuitivas donde la IA actúe como un copiloto cognitivo, ayudando al estudiante a distribuir su energía y tiempo.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Conclusión -->
+        <section class="article-section">
+            <div class="conclusion-box">
+                <h3 class="conclusion-title">
+                    <i class="fas fa-lightbulb"></i>
+                    Conclusión
+                </h3>
+                <p class="article-text">
+                    Este artículo refuerza la idea de que un sistema de IA simbiótica basado en cibernética y retroalimentación constante puede convertirse en una herramienta esencial para optimizar la toma de decisiones académicas, mejorando tanto el rendimiento como la salud mental de los universitarios.
+                </p>
+                <p class="article-text">
+                    La integración multimodal de datos objetivos y subjetivos establece un nuevo paradigma para sistemas de IA simbiótica que pueden anticipar cambios emocionales y proporcionar intervenciones proactivas, superando las limitaciones de los sistemas reactivos actuales.
+                </p>
+            </div>
+        </section>
+
+        <!-- Enlace al Artículo Original -->
+        <section class="article-section">
+            <h2 class="section-heading">
+                <i class="fas fa-external-link-alt"></i>
+                Artículo Original
+            </h2>
+            <p class="article-text">
+                Para acceder al artículo completo y revisar todos los detalles metodológicos, resultados y análisis, puedes consultar la publicación original en Scopus:
+            </p>
+            <a href="https://www.scopus.com/pages/publications/85189020299" class="external-link" target="_blank">
+                <i class="fas fa-external-link-alt"></i>
+                Ver Artículo en Scopus
+            </a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Cibernética Aplicada - IA Simbiótica para Estudiantes Universitarios</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll suave para el botón de regreso
+        document.querySelector('.back-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = 'index.html';
+        });
+
+        // Efecto de aparición al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar todas las secciones del artículo
+        document.querySelectorAll('.article-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.6s ease';
+            observer.observe(section);
+        });
+
+        console.log('📄 Página del artículo Sensores Portátiles cargada correctamente');
+    </script>
+</body>
+</html>

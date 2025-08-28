@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human-AI Symbiosis - Cibernética Aplicada</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Estilos específicos para la página del artículo */
+        .article-hero {
+            min-height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), url('cybernetic.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .article-hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            z-index: 2;
+        }
+
+        .article-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .article-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .meta-item i {
+            color: #64b5f6;
+        }
+
+        .article-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            line-height: 1.8;
+        }
+
+        .article-section {
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .article-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-heading {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            border-left: 4px solid #64b5f6;
+            padding-left: 1rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(100, 181, 246, 0.1) 0%, rgba(79, 70, 229, 0.1) 100%);
+            border: 1px solid rgba(100, 181, 246, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, rgba(100, 181, 246, 0.1) 0%, rgba(79, 70, 229, 0.1) 100%);
+            border: 1px solid rgba(100, 181, 246, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .formula-title {
+            color: #64b5f6;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+            text-decoration: none;
+            z-index: 1000;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+            background: linear-gradient(135deg, #4338ca 0%, #0891b2 100%);
+        }
+
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1) 0%, rgba(39, 174, 96, 0.1) 100%);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .conclusion-title {
+            color: #27ae60;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        @media (max-width: 768px) {
+            .article-title {
+                font-size: 2rem;
+            }
+            
+            .article-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .article-content {
+                padding: 2rem 1rem;
+            }
+            
+            .metric-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .back-button {
+                top: 1rem;
+                left: 1rem;
+                padding: 0.8rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botón de regreso -->
+    <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        Volver al Inicio
+    </a>
+
+    <!-- Hero Section -->
+    <section class="article-hero">
+        <div class="article-hero-content">
+            <h1 class="article-title">Human-AI Symbiosis</h1>
+            <p class="article-subtitle">
+                Investigación de Integraciones de Enlaces Neurales en Tiempo Real para Capacidades Cognitivas Mejoradas
+            </p>
+            <div class="article-meta">
+                <div class="meta-item">
+                    <i class="fas fa-users"></i>
+                    <span>200 Participantes</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-brain"></i>
+                    <span>Interfaces Neurales</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>30% Mejora Eficiencia</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Campos Creativos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido del Artículo -->
+    <main class="article-content">
+        <!-- Resumen del Artículo -->
+        <section class="article-section" id="resumen">
+            <h2 class="section-heading">
+                <i class="fas fa-file-alt"></i>
+                Resumen del Artículo
+            </h2>
+            <p>
+                El artículo "Human-AI Symbiosis: Investigating Real-Time Neural Link Integrations for Enhanced Cognitive Abilities" presenta un estudio experimental sobre la implementación de interfaces neurales en tiempo real para mejorar las capacidades cognitivas humanas a través de la simbiosis con sistemas de IA.
+            </p>
+        </section>
+
+        <!-- Metodología del Estudio -->
+        <section class="article-section" id="metodologia">
+            <h2 class="section-heading">
+                <i class="fas fa-flask"></i>
+                Metodología del Estudio
+            </h2>
+            <div class="highlight-box">
+                <ul>
+                    <li><strong>200 participantes</strong> de campos creativos (40% artistas, 30% músicos, 30% investigadores científicos)</li>
+                    <li><strong>Implantación quirúrgica</strong> de enlaces neurales para comunicación directa con sistemas de IA</li>
+                    <li><strong>Evaluación de tareas cognitivas</strong>: memoria, resolución de problemas, creatividad, razonamiento abstracto y reconocimiento espacial</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Resultados Principales -->
+        <section class="article-section" id="resultados">
+            <h2 class="section-heading">
+                <i class="fas fa-chart-bar"></i>
+                Resultados Principales
+            </h2>
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-value">23.6%</div>
+                    <div class="metric-label">Mejora en Memoria</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">26.5%</div>
+                    <div class="metric-label">Mejora en Creatividad</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">24.3%</div>
+                    <div class="metric-label">Resolución de Problemas</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">30%</div>
+                    <div class="metric-label">Eficiencia General</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Relación con tu Investigación -->
+        <section class="article-section" id="relacion">
+            <h2 class="section-heading">
+                <i class="fas fa-link"></i>
+                Relación con tu Investigación
+            </h2>
+            <div class="highlight-box">
+                <h3 style="color: #64b5f6; margin-bottom: 1rem;">"Cibernética Aplicada en la Creación de una IA Simbiótica para Optimizar la Toma de Decisiones en Estudiantes Universitarios"</h3>
+            </div>
+
+            <h3 style="color: #2c3e50; margin: 2rem 0 1rem 0;">Puntos Clave de Convergencia:</h3>
+
+            <h4 style="color: #64b5f6; margin: 1.5rem 0 1rem 0;">1. Marco Conceptual de Simbiosis Humano-IA:</h4>
+            <p>
+                El artículo define la simbiosis humano-IA como "una combinación de intelecto humano en conjunción con tecnología de IA, resultando en cooperación donde cada fortaleza y talento es amplificado". Esto es directamente aplicable a tu investigación sobre optimización de toma de decisiones.
+            </p>
+
+            <h4 style="color: #64b5f6; margin: 1.5rem 0 1rem 0;">2. Aplicabilidad al Contexto Educativo:</h4>
+            <p>Los resultados muestran mejoras significativas en:</p>
+            <ul>
+                <li><strong>Razonamiento abstracto (26.2%)</strong></li>
+                <li><strong>Resolución de problemas (24.3%)</strong></li>
+                <li><strong>Procesamiento de información</strong></li>
+            </ul>
+            <p>Estas capacidades son fundamentales para la toma de decisiones académicas de los estudiantes universitarios.</p>
+        </section>
+
+        <!-- Fórmulas y Modelos Relevantes -->
+        <section class="article-section" id="formulas">
+            <h2 class="section-heading">
+                <i class="fas fa-calculator"></i>
+                Fórmulas y Modelos Relevantes
+            </h2>
+
+            <div class="formula-box">
+                <div class="formula-title">1. Modelo de Conectividad Neural:</div>
+                <div class="formula">N(t) = N₀ / (1 + ((N₀ - Nₛ)/Nₛ) * e^(-kt))</div>
+                <p><strong>Donde:</strong></p>
+                <ul>
+                    <li><strong>N(t)</strong> = conectividad neural total en tiempo t</li>
+                    <li><strong>N₀</strong> = conectividad inicial</li>
+                    <li><strong>Nₛ</strong> = conectividad de saturación</li>
+                    <li><strong>k</strong> = constante de tasa de conectividad</li>
+                </ul>
+            </div>
+
+            <div class="formula-box">
+                <div class="formula-title">2. Puntuación Ponderada de Rendimiento:</div>
+                <div class="formula">S = α×C + β×M + γ×P + δ×R + ε×S</div>
+                <p><strong>Donde:</strong></p>
+                <ul>
+                    <li><strong>C</strong> = tareas creativas</li>
+                    <li><strong>M</strong> = pruebas de memoria</li>
+                    <li><strong>P</strong> = ejercicios de resolución de problemas</li>
+                    <li><strong>R</strong> = razonamiento abstracto</li>
+                    <li><strong>S</strong> = reconocimiento espacial</li>
+                </ul>
+            </div>
+
+            <div class="formula-box">
+                <div class="formula-title">3. Eficiencia de Tareas con IA:</div>
+                <div class="formula">A = (Tareas completadas con IA) / (Tareas totales)</div>
+            </div>
+        </section>
+
+        <!-- Limitaciones y Consideraciones Críticas -->
+        <section class="article-section" id="limitaciones">
+            <h2 class="section-heading">
+                <i class="fas fa-exclamation-triangle"></i>
+                Limitaciones y Consideraciones Críticas
+            </h2>
+
+            <h4 style="color: #e74c3c; margin: 1.5rem 0 1rem 0;">1. Problemas metodológicos:</h4>
+            <ul>
+                <li>Muestra sesgada hacia profesionales creativos</li>
+                <li>Posible sobreajuste de los modelos de IA</li>
+                <li>Limitaciones técnicas de latencia en interfaces neurales</li>
+            </ul>
+
+            <h4 style="color: #e74c3c; margin: 1.5rem 0 1rem 0;">2. Preocupaciones éticas:</h4>
+            <ul>
+                <li>Seguridad de datos neurales</li>
+                <li>Consentimiento informado</li>
+                <li>Efectos a largo plazo de implantes neurales</li>
+            </ul>
+
+            <h4 style="color: #e74c3c; margin: 1.5rem 0 1rem 0;">3. Aplicabilidad cuestionable:</h4>
+            <p>El estudio utiliza implantes neurales invasivos, lo cual no es factible para estudiantes universitarios. Tu investigación necesitará enfoques menos invasivos.</p>
+        </section>
+
+
+    </main>
+
+    <script>
+        // Scroll suave para el botón de regreso
+        document.querySelector('.back-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.history.back();
+        });
+
+        // Animaciones de entrada basadas en scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observar todas las secciones del artículo
+        document.querySelectorAll('.article-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

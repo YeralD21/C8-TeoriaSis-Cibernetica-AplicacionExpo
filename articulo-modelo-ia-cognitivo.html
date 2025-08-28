@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo de IA en Actividades Cognitivas - Cibernética Aplicada</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Estilos específicos para la página del artículo */
+        .article-hero {
+            min-height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), url('cybernetic.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .article-hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            z-index: 2;
+        }
+
+        .article-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .article-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .meta-item i {
+            color: #f093fb;
+        }
+
+        .article-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            line-height: 1.8;
+        }
+
+        .article-section {
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .article-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-heading {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            border-left: 4px solid #f093fb;
+            padding-left: 1rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%);
+            border: 1px solid rgba(240, 147, 251, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .algorithm-box {
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%);
+            border: 1px solid rgba(240, 147, 251, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .algorithm-title {
+            color: #f093fb;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .algorithm-steps {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .algorithm-steps li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .algorithm-steps li::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .algorithm-box {
+            counter-reset: step-counter;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);
+            text-decoration: none;
+            z-index: 1000;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(240, 147, 251, 0.4);
+            background: linear-gradient(135deg, #e91e63 0%, #f44336 100%);
+        }
+
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1) 0%, rgba(39, 174, 96, 0.1) 100%);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .conclusion-title {
+            color: #27ae60;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: rgba(240, 147, 251, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .article-title {
+                font-size: 2rem;
+            }
+            
+            .article-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .article-content {
+                padding: 2rem 1rem;
+            }
+            
+            .metric-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .back-button {
+                top: 1rem;
+                left: 1rem;
+                padding: 0.8rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botón de regreso -->
+    <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        Volver al Inicio
+    </a>
+
+    <!-- Hero Section -->
+    <section class="article-hero">
+        <div class="article-hero-content">
+            <h1 class="article-title">Modelo de IA en Actividades Cognitivas</h1>
+            <p class="article-subtitle">
+                Inteligencia Artificial en las Actividades Cognitivas y de Aprendizaje de Asignaturas Universitarias
+            </p>
+            <div class="article-meta">
+                <div class="meta-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Estudiantes Universitarios</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-brain"></i>
+                    <span>Machine Learning</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>9-14% Mejora GPA</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-users"></i>
+                    <span>80% Precisión IA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido del Artículo -->
+    <main class="article-content">
+        <!-- Resumen del Artículo -->
+        <section class="article-section" id="resumen">
+            <h2 class="section-heading">
+                <i class="fas fa-file-alt"></i>
+                Resumen del Segundo Artículo
+            </h2>
+            <p>
+                El artículo "Artificial Intelligence Model in the Cognitive and Learning Activities of University Subjects" presenta un modelo integral de IA para optimizar procesos educativos universitarios, enfocándose en la personalización del aprendizaje y mejora del rendimiento académico.
+            </p>
+        </section>
+
+        <!-- Componentes Principales -->
+        <section class="article-section" id="componentes">
+            <h2 class="section-heading">
+                <i class="fas fa-cogs"></i>
+                Componentes Principales del Modelo
+            </h2>
+            <div class="highlight-box">
+                <ul>
+                    <li><strong>Machine learning</strong> para análisis de datos y perfilado estudiantil</li>
+                    <li><strong>Sistemas inteligentes de tutoría</strong></li>
+                    <li><strong>Mecanismos automatizados de evaluación</strong></li>
+                    <li><strong>Análisis de big data educativo</strong></li>
+                    <li><strong>Sistemas de retroalimentación inteligente</strong></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Relevancia para tu Investigación -->
+        <section class="article-section" id="relevancia">
+            <h2 class="section-heading">
+                <i class="fas fa-link"></i>
+                Relevancia para tu Investigación
+            </h2>
+            <div class="highlight-box">
+                <h3 style="color: #f093fb; margin-bottom: 1rem;">"Cibernética Aplicada en la Creación de una IA Simbiótica para Optimizar la Toma de Decisiones en Estudiantes Universitarios"</h3>
+            </div>
+
+            <h3 style="color: #2c3e50; margin: 2rem 0 1rem 0;">Convergencias Directas:</h3>
+
+            <h4 style="color: #f093fb; margin: 1.5rem 0 1rem 0;">1. Marco Conceptual Aplicable:</h4>
+            <p>Este artículo es más directamente aplicable a tu investigación que el anterior, ya que:</p>
+            <ul>
+                <li>Se enfoca específicamente en estudiantes universitarios (tu población objetivo)</li>
+                <li>Utiliza métodos no invasivos (a diferencia del primer artículo)</li>
+                <li>Aborda directamente la toma de decisiones académicas</li>
+            </ul>
+        </section>
+
+        <!-- Resultados Cuantificables -->
+        <section class="article-section" id="resultados">
+            <h2 class="section-heading">
+                <i class="fas fa-chart-bar"></i>
+                Resultados Cuantificables
+            </h2>
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-value">9-14%</div>
+                    <div class="metric-label">Mejora en GPA</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">80%</div>
+                    <div class="metric-label">Precisión en Recomendaciones IA</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">59%</div>
+                    <div class="metric-label">Mejora en Rendimiento</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">36%</div>
+                    <div class="metric-label">Mejora en Engagement</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Algoritmos y Modelos Clave -->
+        <section class="article-section" id="algoritmos">
+            <h2 class="section-heading">
+                <i class="fas fa-calculator"></i>
+                Algoritmos y Modelos Clave
+            </h2>
+
+            <div class="algorithm-box">
+                <div class="algorithm-title">1. Algoritmo de Personalización del Aprendizaje (Figura 1):</div>
+                <p><strong>Proceso secuencial:</strong></p>
+                <ol class="algorithm-steps">
+                    <li>Recolección de datos (rendimiento, asistencia, actividad digital)</li>
+                    <li>Clasificación de perfiles estudiantiles</li>
+                    <li>Modelado de trayectorias educativas</li>
+                    <li>Predicción de riesgos académicos</li>
+                    <li>Implementación de intervenciones adaptativas</li>
+                </ol>
+            </div>
+
+            <div class="algorithm-box">
+                <div class="algorithm-title">2. Ecosistema Digital de Apoyo (Figura 2):</div>
+                <ul>
+                    <li>Sistemas de retroalimentación inteligente</li>
+                    <li>Análisis automatizado de rendimiento</li>
+                    <li>Recomendaciones de recursos personalizados</li>
+                    <li>Monitoreo de carga cognitiva</li>
+                </ul>
+            </div>
+
+            <div class="algorithm-box">
+                <div class="algorithm-title">3. Estrategias de Evaluación (Figura 3):</div>
+                <ul>
+                    <li>Aprendizaje por refuerzo adaptativo</li>
+                    <li>Testing adaptativo</li>
+                    <li>Análisis de estados emocionales</li>
+                    <li>Evaluación formativa en tiempo real</li>
+                </ul>
+            </div>
+
+            <div class="algorithm-box">
+                <div class="algorithm-title">4. Ciclo de Aprendizaje Adaptativo (Figura 5):</div>
+                <p><strong>Ciclo continuo:</strong></p>
+                <ol class="algorithm-steps">
+                    <li>Recolección de datos estudiantiles</li>
+                    <li>Análisis de necesidades individuales</li>
+                    <li>Recomendación de recursos</li>
+                    <li>Evaluación de rendimiento</li>
+                    <li>Retroalimentación para mejora continua</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Elementos Directamente Aplicables -->
+        <section class="article-section" id="elementos-aplicables">
+            <h2 class="section-heading">
+                <i class="fas fa-lightbulb"></i>
+                Elementos Directamente Aplicables a tu Investigación
+            </h2>
+
+            <h4 style="color: #27ae60; margin: 1.5rem 0 1rem 0;">1. Tecnologías No Invasivas:</h4>
+            <ul>
+                <li>Plataformas digitales de aprendizaje</li>
+                <li>Análisis de patrones de comportamiento digital</li>
+                <li>Sistemas de recomendación automatizados</li>
+                <li>Interfaces de usuario adaptativas</li>
+            </ul>
+
+            <h4 style="color: #27ae60; margin: 1.5rem 0 1rem 0;">2. Métricas de Evaluación Validadas:</h4>
+            <ul>
+                <li>Análisis de rendimiento académico (GPA)</li>
+                <li>Métricas de engagement estudiantil</li>
+                <li>Predicción de deserción académica</li>
+                <li>Evaluación de carga cognitiva</li>
+            </ul>
+
+            <h4 style="color: #27ae60; margin: 1.5rem 0 1rem 0;">3. Metodología de Implementación:</h4>
+            <ul>
+                <li>Análisis de big data educativo</li>
+                <li>Machine learning para clasificación de perfiles</li>
+                <li>Sistemas de retroalimentación automatizada</li>
+                <li>Evaluación continua y adaptativa</li>
+            </ul>
+        </section>
+
+        <!-- Limitaciones Críticas -->
+        <section class="article-section" id="limitaciones">
+            <h2 class="section-heading">
+                <i class="fas fa-exclamation-triangle"></i>
+                Limitaciones Críticas Identificadas
+            </h2>
+
+            <h4 style="color: #e74c3c; margin: 1.5rem 0 1rem 0;">1. Aspectos Éticos:</h4>
+            <ul>
+                <li>Privacidad de datos estudiantiles</li>
+                <li>Sesgos algorítmicos</li>
+                <li>Dependencia excesiva de la tecnología</li>
+                <li>Brecha digital y acceso equitativo</li>
+            </ul>
+
+            <h4 style="color: #e74c3c; margin: 1.5rem 0 1rem 0;">2. Limitaciones Metodológicas:</h4>
+            <ul>
+                <li>Necesidad de actualización continua de datos</li>
+                <li>Complejidad de infraestructura requerida</li>
+                <li>Riesgo de sobreajuste de modelos</li>
+                <li>Preocupaciones sobre integridad académica</li>
+            </ul>
+        </section>
+
+        <!-- Aplicación Específica -->
+        <section class="article-section" id="aplicacion-especifica">
+            <h2 class="section-heading">
+                <i class="fas fa-target"></i>
+                Aplicación Específica a tu Modelo de IA Simbiótica
+            </h2>
+
+            <h4 style="color: #f093fb; margin: 1.5rem 0 1rem 0;">1. Integración de Componentes:</h4>
+            <p>Tu modelo podría incorporar:</p>
+            <ul>
+                <li>Análisis predictivo de decisiones académicas</li>
+                <li>Sistemas de recomendación para trayectorias educativas</li>
+                <li>Retroalimentación adaptativa en tiempo real</li>
+                <li>Evaluación continua de calidad decisional</li>
+            </ul>
+
+            <h4 style="color: #f093fb; margin: 1.5rem 0 1rem 0;">2. Framework de Implementación:</h4>
+            <ul>
+                <li>Recolección no invasiva de datos estudiantiles</li>
+                <li>Análisis de patrones de toma de decisiones</li>
+                <li>Generación de recomendaciones personalizadas</li>
+                <li>Evaluación de impacto en rendimiento académico</li>
+            </ul>
+        </section>
+
+        <!-- Diferencias Críticas -->
+        <section class="article-section" id="diferencias">
+            <h2 class="section-heading">
+                <i class="fas fa-balance-scale"></i>
+                Diferencias Críticas con el Primer Artículo
+            </h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Segundo Artículo (Este)</th>
+                        <th>Primer Artículo (Neural)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Metodología</strong></td>
+                        <td>Éticamente viable</td>
+                        <td>Implantes invasivos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Enfoque</strong></td>
+                        <td>Educación universitaria específica</td>
+                        <td>Campos creativos generales</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Resultados</strong></td>
+                        <td>9-14% mejora GPA</td>
+                        <td>23-26% mejora cognitiva</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Disponibilidad</strong></td>
+                        <td>Tecnologías actuales</td>
+                        <td>Futuro experimental</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Aplicabilidad</strong></td>
+                        <td>Directamente aplicable</td>
+                        <td>Limitada por ética</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4 style="color: #27ae60; margin: 1.5rem 0 1rem 0;">Ventajas del segundo artículo:</h4>
+            <ul>
+                <li>Metodología éticamente viable</li>
+                <li>Enfoque específico en educación universitaria</li>
+                <li>Resultados medibles y replicables</li>
+                <li>Tecnologías disponibles actualmente</li>
+            </ul>
+
+            <h4 style="color: #e74c3c; margin: 1.5rem 0 1rem 0;">Desventajas comparativas:</h4>
+            <ul>
+                <li>Menor nivel de integración cognitiva</li>
+                <li>Resultados menos dramáticos (9-14% vs 23-26%)</li>
+                <li>Dependencia de infraestructura tecnológica institucional</li>
+            </ul>
+        </section>
+
+
+    </main>
+
+    <script>
+        // Scroll suave para el botón de regreso
+        document.querySelector('.back-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.history.back();
+        });
+
+        // Animaciones de entrada basadas en scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observar todas las secciones del artículo
+        document.querySelectorAll('.article-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios Digitales de Salud Mental - Cibernética Aplicada</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Estilos específicos para la página del artículo */
+        .article-hero {
+            min-height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), url('cybernetic.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .article-hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            z-index: 2;
+        }
+
+        .article-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .article-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .article-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            line-height: 1.8;
+        }
+
+        .article-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-heading {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-heading i {
+            color: var(--secondary-color);
+        }
+
+        .article-text {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(52, 152, 219, 0.05) 100%);
+            border-left: 4px solid var(--secondary-color);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .cybernetic-system {
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.1) 0%, rgba(155, 89, 182, 0.05) 100%);
+            border: 2px solid var(--secondary-color);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .system-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .system-step {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .system-step::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 8px;
+            height: 8px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+        }
+
+        .findings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .finding-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-light);
+            border-top: 4px solid var(--success-color);
+        }
+
+        .finding-icon {
+            font-size: 2.5rem;
+            color: var(--success-color);
+            margin-bottom: 1rem;
+        }
+
+        .finding-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .improvements-list {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1) 0%, rgba(46, 204, 113, 0.05) 100%);
+            border: 2px solid var(--success-color);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .improvements-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--success-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .external-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            margin-top: 2rem;
+        }
+
+        .external-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-button {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary-color);
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+            background: white;
+        }
+
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1) 0%, rgba(46, 204, 113, 0.05) 100%);
+            border: 2px solid var(--success-color);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .conclusion-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--success-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .article-title {
+                font-size: 2rem;
+            }
+            
+            .article-content {
+                padding: 2rem 1rem;
+            }
+            
+            .back-button {
+                top: 1rem;
+                left: 1rem;
+                padding: 0.8rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .findings-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botón de regreso -->
+    <button class="back-button" onclick="window.location.href='index.html'">
+        <i class="fas fa-arrow-left"></i>
+        Volver al Inicio
+    </button>
+
+    <!-- Hero del artículo -->
+    <section class="article-hero">
+        <div class="article-hero-content">
+            <h1 class="article-title">Servicios Digitales de Salud Mental</h1>
+            <p class="article-subtitle">
+                Necesidades de Información y Preferencias en Estudiantes de Medicina y Psicología
+            </p>
+            <div class="article-meta">
+                <div class="meta-item">
+                    <i class="fas fa-brain"></i>
+                    <span>Salud Mental Digital</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-user-md"></i>
+                    <span>Estudiantes Medicina</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-psychology"></i>
+                    <span>Estudiantes Psicología</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Contexto Universitario</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido del artículo -->
+    <main class="article-content">
+        <!-- Resumen Ejecutivo -->
+        <section class="article-section">
+            <h2 class="section-heading">
+                <i class="fas fa-chart-line"></i>
+                Resumen Ejecutivo
+            </h2>
+            <p class="article-text">
+                El estudio examina las necesidades de información y preferencias sobre servicios digitales de salud mental en estudiantes de medicina. El objetivo fue identificar qué características deben tener estas plataformas para ser realmente útiles, confiables y aceptadas por los usuarios jóvenes en contextos de alta carga académica.
+            </p>
+        </section>
+
+        <!-- Sistema Cibernético -->
+        <section class="article-section">
+            <h2 class="section-heading">
+                <i class="fas fa-cogs"></i>
+                Sistema Cibernético de IA Simbiótica
+            </h2>
+            <p class="article-text">
+                Desde la perspectiva de la cibernética aplicada, este trabajo aporta insumos cruciales para diseñar una IA simbiótica que funcione como un sistema de retroalimentación adaptativo:
+            </p>
+            
+            <div class="cybernetic-system">
+                <h3 class="system-title">
+                    <i class="fas fa-arrow-right"></i>
+                    Circuito de Retroalimentación Adaptativo
+                </h3>
+                
+                <div class="system-step">
+                    <strong>Entrada (Expectativas del Usuario):</strong> Los estudiantes demandan plataformas digitales que sean personalizadas, transparentes y fáciles de usar, estableciendo los parámetros de entrada del sistema.
+                </div>
+                
+                <div class="system-step">
+                    <strong>Procesamiento (Modelos de IA):</strong> Los algoritmos deben adaptar la experiencia a las necesidades individuales, ofreciendo información clara y recursos prácticos de afrontamiento mediante análisis adaptativo.
+                </div>
+                
+                <div class="system-step">
+                    <strong>Salida (Retroalimentación):</strong> La plataforma debe no solo informar, sino acompañar activamente al estudiante, brindando recomendaciones accionables para su bienestar y aprendizaje, cerrando el circuito de retroalimentación.
+                </div>
+            </div>
+        </section>
+
+        <!-- Hallazgos de Gran Impacto -->
+        <section class="article-section">
+            <h2 class="section-heading">
+                <i class="fas fa-chart-bar"></i>
+                Hallazgos de Gran Impacto
+            </h2>
+            
+            <div class="findings-grid">
+                <div class="finding-card">
+                    <div class="finding-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="finding-title">Alta Apertura Digital</h3>
+                    <p>Los estudiantes expresaron una alta apertura hacia servicios digitales, siempre que sean confiables y basados en evidencia científica, estableciendo la base para la adopción tecnológica.</p>
+                </div>
+                
+                <div class="finding-card">
+                    <div class="finding-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="finding-title">Preferencia por IA Conversacional</h3>
+                    <p>Prefieren información interactiva (ej. chatbots, IA conversacional) frente a textos estáticos, lo que refuerza la idea de un diálogo simbiótico con la IA.</p>
+                </div>
+                
+                <div class="finding-card">
+                    <div class="finding-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3 class="finding-title">Protección de Datos Crítica</h3>
+                    <p>Se destacó la importancia de la protección de datos personales como condición indispensable para la adopción, estableciendo un requisito fundamental de confianza.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Posibles Mejoras -->
+        <section class="article-section">
+            <h2 class="section-heading">
+                <i class="fas fa-lightbulb"></i>
+                Posibles Mejoras y Proyecciones Futuras
+            </h2>
+            
+            <div class="improvements-list">
+                <h3 class="improvements-title">
+                    <i class="fas fa-arrow-up"></i>
+                    Desarrollo Futuro del Sistema
+                </h3>
+                
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-brain" style="position: absolute; left: 0; color: var(--success-color);"></i>
+                        <strong>IA Adaptativa:</strong> Implementar IA que aprenda de las interacciones y evolucione con el estudiante, creando un sistema de aprendizaje continuo.
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-layer-group" style="position: absolute; left: 0; color: var(--success-color);"></i>
+                        <strong>Sistema de Soporte Integrado:</strong> Desarrollar un sistema que integre salud mental, gestión del tiempo y decisiones académicas en un mismo entorno digital.
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <i class="fas fa-user-astronaut" style="position: absolute; left: 0; color: var(--success-color);"></i>
+                        <strong>Copiloto Cognitivo:</strong> Diseñar interfaces que no solo sugieran, sino que ayuden al estudiante a predecir y prevenir estados críticos de estrés o desmotivación.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Conclusión -->
+        <section class="article-section">
+            <div class="conclusion-box">
+                <h3 class="conclusion-title">
+                    <i class="fas fa-lightbulb"></i>
+                    Conclusión
+                </h3>
+                <p class="article-text">
+                    Este artículo aporta la dimensión humano–tecnológica para la creación de una IA simbiótica cibernética: no basta con predecir o detectar el estrés, sino que la clave está en diseñar sistemas que respondan a las preferencias reales de los estudiantes, integrando confianza, personalización y acompañamiento en la toma de decisiones.
+                </p>
+                <p class="article-text">
+                    Los hallazgos demuestran que la aceptación tecnológica es un componente fundamental del sistema cibernético de salud mental, donde la confianza, la personalización y la protección de datos actúan como variables de control críticas para el éxito de cualquier IA simbiótica en el contexto universitario.
+                </p>
+            </div>
+        </section>
+
+        <!-- Enlace al Artículo Original -->
+        <section class="article-section">
+            <h2 class="section-heading">
+                <i class="fas fa-external-link-alt"></i>
+                Artículo Original
+            </h2>
+            <p class="article-text">
+                Para acceder al artículo completo y revisar todos los detalles metodológicos, resultados y análisis, puedes consultar la publicación original en Scopus:
+            </p>
+            <a href="https://www.scopus.com/pages/publications/85160411003" class="external-link" target="_blank">
+                <i class="fas fa-external-link-alt"></i>
+                Ver Artículo en Scopus
+            </a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Cibernética Aplicada - IA Simbiótica para Estudiantes Universitarios</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll suave para el botón de regreso
+        document.querySelector('.back-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = 'index.html';
+        });
+
+        // Efecto de aparición al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar todas las secciones del artículo
+        document.querySelectorAll('.article-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.6s ease';
+            observer.observe(section);
+        });
+
+        console.log('📄 Página del artículo Servicios de Salud Mental cargada correctamente');
+    </script>
+</body>
+</html>
